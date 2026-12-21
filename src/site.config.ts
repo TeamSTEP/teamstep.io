@@ -76,9 +76,6 @@ export const site = {
     tiktok: {
       href: "https://www.tiktok.com/@teamstepgames"
     },
-    reddit: {
-      href: "https://www.reddit.com/user/teamstep"
-    },
     newgrounds: {
       href: "https://teamstep.newgrounds.com"
     }
