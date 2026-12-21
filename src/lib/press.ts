@@ -3,11 +3,7 @@ import path from "node:path";
 import { site, socialLinks } from "../site.config.ts";
 import { createZip, type ZipEntry } from "./zip.ts";
 
-const ASSET_FOLDERS = {
-  screenshots: "screenshots",
-  keyArt: "key-art",
-  logos: "logos",
-} as const;
+const ASSET_FOLDERS = ["screenshots", "key-art", "logos"] as const;
 
 const IMAGE_FILE = /\.(png|jpe?g|webp|svg)$/i;
 
@@ -26,13 +22,16 @@ const FACTS = {
 
 export const studioLogo = "/teamstep-logo.png";
 
+export type AssetFolder = (typeof ASSET_FOLDERS)[number];
+
 export interface PressKit {
-  factSheet: Partial<Record<keyof typeof FACTS, string>>;
-  hook?: string;
-  description?: string;
-  features: string[];
-  trailer?: { embedUrl?: string; downloadUrl?: string; note?: string };
-  credits: string[];
+  factSheet: Partial<Record<keyof typeof FACTS, string>> & {
+    hook?: string;
+    description?: string;
+    features?: string[];
+    trailer?: { embedUrl?: string; downloadUrl?: string };
+    credits?: string[];
+  };
 }
 
 export interface PressGame {
@@ -50,7 +49,7 @@ export interface PressAsset {
 const publicRoot = () => path.resolve("public");
 
 export const listAssets = (slug: string, publicDir = publicRoot()) => {
-  const list = (folder: string): PressAsset[] => {
+  const list = (folder: AssetFolder): PressAsset[] => {
     const urlPath = `games/${slug}/press/${folder}`;
     const directory = path.join(publicDir, urlPath);
     if (!existsSync(directory)) return [];
@@ -65,11 +64,9 @@ export const listAssets = (slug: string, publicDir = publicRoot()) => {
       }));
   };
 
-  return {
-    screenshots: list(ASSET_FOLDERS.screenshots),
-    keyArt: list(ASSET_FOLDERS.keyArt),
-    logos: list(ASSET_FOLDERS.logos),
-  };
+  return Object.fromEntries(
+    ASSET_FOLDERS.map((folder) => [folder, list(folder)]),
+  ) as Record<AssetFolder, PressAsset[]>;
 };
 
 export const factRows = ({ title, pressKit }: PressGame): [string, string][] => [
@@ -80,16 +77,17 @@ export const factRows = ({ title, pressKit }: PressGame): [string, string][] => 
   ]),
 ];
 
-export const pressText = (game: PressGame) => {
-  const { hook, description, features, trailer, credits } = game.pressKit;
-  const bullets = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
+const bullets = (items: string[] = []) => items.map((item) => `- ${item}`).join("\n");
 
-  const sections: [string, string | undefined][] = [
+export const pressText = (game: PressGame) => {
+  const { hook, description, features, trailer, credits } = game.pressKit.factSheet;
+
+  const blocks: [string, string | undefined][] = [
     ["FACT SHEET", factRows(game).map(([label, value]) => `${label}: ${value}`).join("\n")],
     ["HOOK", hook],
     ["DESCRIPTION", description?.trim()],
     ["FEATURES", bullets(features)],
-    ["TRAILER", trailer?.downloadUrl ?? trailer?.embedUrl ?? trailer?.note],
+    ["TRAILER", trailer?.downloadUrl ?? trailer?.embedUrl],
     ["CREDITS", bullets(credits)],
     ["ABOUT THE STUDIO", site.press.bio],
     [
@@ -98,7 +96,7 @@ export const pressText = (game: PressGame) => {
     ],
   ];
 
-  return sections
+  return blocks
     .filter(([, body]) => body)
     .map(([heading, body]) => `${heading}\n\n${body}\n`)
     .join("\n");
@@ -107,8 +105,7 @@ export const pressText = (game: PressGame) => {
 export const buildZip = (game: PressGame, publicDir = publicRoot()) => {
   const entries: ZipEntry[] = [{ name: "fact-sheet.txt", data: Buffer.from(pressText(game)) }];
 
-  for (const [key, assets] of Object.entries(listAssets(game.slug, publicDir))) {
-    const folder = ASSET_FOLDERS[key as keyof typeof ASSET_FOLDERS];
+  for (const [folder, assets] of Object.entries(listAssets(game.slug, publicDir))) {
     entries.push(
       ...assets.map((a) => ({ name: `${folder}/${a.file}`, data: readFileSync(a.path) })),
     );

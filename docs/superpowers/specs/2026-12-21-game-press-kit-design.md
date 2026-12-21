@@ -25,3 +25,8 @@ Give press and creators one page per game with copyable facts and downloadable a
 - Missing sections are hidden; unannounced fact sheet fields show "TBA".
 - Copy comes from the Meltdown Steam page; anything it does not state is placeholder text.
 - Unused Steam crops move to `art/steam/meltdown/`.
+
+## Update: one page per game
+The press page is now the game page at `/games/<slug>/`, for every game; `/press/` is removed.
+All press kit content lives in `pressKit.factSheet` and renders as the `#press-kit` section.
+`sections` in the game YAML is for custom widgets only (see README).

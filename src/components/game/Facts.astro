@@ -1,0 +1,18 @@
+---
+interface Props {
+  rows: [string, string][];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl class="game__facts">
+  {
+    rows.map(([label, value]) => (
+      <>
+        <dt>{label}</dt>
+        <dd>{value.startsWith("https://") ? <a href={value}>{value}</a> : value}</dd>
+      </>
+    ))
+  }
+</dl>

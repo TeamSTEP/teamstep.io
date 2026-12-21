@@ -9,8 +9,9 @@ import {
   NavHUD,
   QuestLog,
 } from "@teamstep/design-system";
-import { getFeaturedGame, toFeaturedStage, toQuestLog } from "../lib/games";
+import { getFeaturedGame, toFeaturedStage, toGameLinks, toQuestLog } from "../lib/games";
 import { toPortfolioCards } from "../lib/portfolio";
+import GameCardLinks from "../components/GameCardLinks.astro";
 import { FeaturedSection } from "../components/FeaturedSection";
 import { SignalBoard } from "../components/SignalBoard";
 import { WorkSection } from "../components/WorkSection";
@@ -79,7 +80,9 @@ const hudItems = site.nav.map(({ label, sectionId }) => ({ label, sectionId }));
     }
 
     <div id="quest-log" data-reveal>
-      <QuestLog {...questLog} />
+      <GameCardLinks links={toGameLinks(games)}>
+        <QuestLog {...questLog} />
+      </GameCardLinks>
     </div>
 
     <section id="bbs-board" data-section="feed" class="signal" data-reveal>

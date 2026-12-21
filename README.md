@@ -27,15 +27,34 @@ See [`docs/design-system-workflow.md`](docs/design-system-workflow.md).
 3. Put art under `public/games/<slug>/` and point `media.poster` (and optional `loop` / `trailer`) at those paths.
 4. Set `featured: true` on at most one game for the landing hero / featured stage. Use `sortOrder` for Quest Log order.
 
-The game also gets a static page at `/games/<slug>/` from `src/pages/games/[slug].astro` — no extra routing step.
+The game also gets a static page at `/games/<slug>/` from `src/pages/games/[slug]/index.astro` — no extra routing step. Its 1200×630 social share image is generated from `media.poster` at build time (`src/pages/og/games/[slug].jpg.ts`).
 
 Schema lives in `src/content.config.ts`.
 
+### Game page blocks
+
+The header (title, cover, description, store buttons) and studio contact are automatic. Custom widgets come from `sections` in the game's YAML, shown in the order listed. Each block needs a `title`.
+
+| `type` | Fields |
+| --- | --- |
+| `text` | `lead`, `body` |
+| `list` | `items` |
+| `video` | `url` (embeddable player URL), `downloadUrl` |
+| `links` | `items`: `label`, `url`, optional `platform` (`bluesky`, `youtube`, `reddit`, `steam`, `discord`) for an icon |
+| `embed` | `url`, `height`, optional maximum `width`, optional `theme: dark` for embeds that have a dark version |
+| `html` | `code`: a raw snippet. It runs any script it contains, so only paste ones you trust |
+
+A new block type needs a schema in `src/lib/game-sections.ts`, a component in `src/components/game/sections/`, and a line in `GameSections.astro`.
+
 ### Press kits
 
-Add a `pressKit` block to a game's YAML to publish `/games/<slug>/press/` and `/games/<slug>/press-kit.zip`. Every field is optional (see `meltdown.yaml`); missing facts show as `TBA`.
+Add `pressKit.factSheet` to a game's YAML to show a press kit section at `/games/<slug>/#press-kit`, with a ZIP at `/games/<slug>/press-kit.zip`. All press kit content goes here, not in `sections`. Every game uses the same fields, all optional:
 
-Images are picked up from folders, so no YAML entry is needed. Name them `<slug>-<type>-<variant>`:
+- Table rows (missing ones show `TBA`): `developer`, `publisher`, `genre`, `platforms`, `releaseDate`, `price`, `modes`, `languages`, `website`, `storeLink`
+- `hook`, `description`, `features` (list), `credits` (list)
+- `trailer`: `embedUrl`, `downloadUrl`
+
+Gallery images are picked up from folders. Name them `<slug>-<type>-<variant>`:
 
 ```
 public/games/<slug>/press/
@@ -44,7 +63,7 @@ public/games/<slug>/press/
   logos/         transparent PNG/SVG: <slug>-logo-on-dark, <slug>-logo-on-light
 ```
 
-Trailers are lossless and large: host them elsewhere and set `trailer.downloadUrl` (plus `trailer.embedUrl` for an embedded player). The studio bio and contact come from `src/site.config.ts`. Run `pnpm test` to check the press data and ZIP code.
+Host trailers elsewhere and set `trailer.downloadUrl`. The studio bio and contact come from `src/site.config.ts`. Run `pnpm test` to check the page data and ZIP code.
 
 ### Pages
 

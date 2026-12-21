@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { sectionSchema } from "./lib/game-sections";
 
 const platformSchema = z.object({
   platform: z.enum(["steam", "itch", "gog", "epic", "browser", "newgrounds"]),
@@ -9,9 +10,9 @@ const platformSchema = z.object({
   available: z.boolean(),
 });
 
-const pressKitSchema = z.object({
+const pressKitSchema = z.strictObject({
   factSheet: z
-    .object({
+    .strictObject({
       developer: z.string(),
       publisher: z.string(),
       genre: z.string(),
@@ -22,20 +23,16 @@ const pressKitSchema = z.object({
       languages: z.string(),
       website: z.string(),
       storeLink: z.string().url(),
+      hook: z.string(),
+      description: z.string(),
+      features: z.array(z.string()),
+      trailer: z.strictObject({
+        embedUrl: z.string().url().optional(),
+        downloadUrl: z.string().url().optional(),
+      }),
+      credits: z.array(z.string()),
     })
-    .partial()
-    .default({}),
-  hook: z.string().optional(),
-  description: z.string().optional(),
-  features: z.array(z.string()).default([]),
-  trailer: z
-    .object({
-      embedUrl: z.string().url().optional(),
-      downloadUrl: z.string().url().optional(),
-      note: z.string().optional(),
-    })
-    .optional(),
-  credits: z.array(z.string()).default([]),
+    .partial(),
 });
 
 const games = defineCollection({
@@ -56,6 +53,7 @@ const games = defineCollection({
       trailer: z.string().url().optional(),
     }),
     pressKit: pressKitSchema.optional(),
+    sections: z.array(sectionSchema).default([]),
   }),
 });
 

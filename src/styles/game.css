@@ -1,80 +1,83 @@
-.press {
+.game {
   max-width: var(--layout-content-max);
   margin-inline: auto;
   padding: var(--spacing-section) var(--spacing-xl);
   overflow-wrap: anywhere;
 }
 
-.press h1,
-.press h2 {
+.game h1,
+.game h2,
+.game h3 {
   font-family: var(--font-family-heading);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.press section {
+.game section {
   padding-block: var(--spacing-xl);
   border-top: 1px solid var(--color-border-default);
 }
 
-.press__back,
-.press__subtitle {
+.game__back,
+.game__subtitle {
   color: var(--color-text-secondary);
 }
 
-.press__actions {
+.game__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
 }
 
-.press__button {
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border: 1px solid var(--color-ice);
-  background: var(--color-ice);
-  color: var(--color-void);
-  font-family: var(--font-family-heading);
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.press__button--ghost {
-  background: transparent;
-  color: var(--color-ice);
-}
-
-.press__facts {
+.game__facts {
   display: grid;
   grid-template-columns: minmax(8rem, max-content) 1fr;
   gap: var(--spacing-sm) var(--spacing-lg);
 }
 
-.press__facts dt {
+.game__facts dt {
   color: var(--color-text-secondary);
 }
 
-.press__facts dd {
+.game__facts dd {
   margin: 0;
 }
 
-.press__hook {
+.game__hook {
   font-size: 1.25em;
 }
 
-.press__description {
+.game__body {
   max-width: 70ch;
   white-space: pre-line;
 }
 
-.press__video {
+.game__video {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
 }
 
-.press__gallery {
+.game__embed {
+  color-scheme: normal;
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.game__embed--dark {
+  color-scheme: dark;
+  border-radius: 12px;
+}
+
+.game__poster {
+  width: min(100%, 40rem);
+  height: auto;
+  margin-bottom: var(--spacing-lg);
+}
+
+.game__gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--spacing-md);
@@ -82,7 +85,7 @@
   list-style: none;
 }
 
-.press__gallery img {
+.game__gallery img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: contain;
@@ -90,23 +93,34 @@
   border: 1px solid var(--color-border-default);
 }
 
-.press__gallery img.press__on-light {
+.game__gallery img.game__on-light {
   background: var(--color-ice);
 }
 
-.press__gallery span {
+.game__gallery span {
   font-size: 0.8em;
   color: var(--color-text-secondary);
 }
 
-.press__studio-logo {
+.game__studio-logo {
   width: 12rem;
 }
 
-.press__socials {
+.game__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
   padding: 0;
   list-style: none;
+}
+
+.game__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.game__links svg {
+  width: 1.25em;
+  height: 1.25em;
 }

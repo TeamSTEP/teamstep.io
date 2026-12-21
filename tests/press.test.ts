@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { buildZip, factRows, listAssets, type PressGame } from "../src/lib/press.ts";
+import { buildZip, factRows, listAssets, pressText, type PressGame } from "../src/lib/press.ts";
 
 const unzip = (zip: Uint8Array) => {
   const file = path.join(mkdtempSync(path.join(tmpdir(), "zip-")), "kit.zip");
@@ -21,8 +21,6 @@ const game: PressGame = {
   title: "Demo",
   pressKit: {
     factSheet: { developer: "Team STEP", storeLink: "https://example.com/buy" },
-    features: [],
-    credits: [],
   },
 };
 
@@ -39,7 +37,7 @@ const makePublicDir = (files: string[]) => {
 test("a game without a press folder has no assets", () => {
   assert.deepEqual(listAssets("demo", makePublicDir([])), {
     screenshots: [],
-    keyArt: [],
+    "key-art": [],
     logos: [],
   });
 });
@@ -75,4 +73,29 @@ test("the zip holds the text and the images", () => {
 
 test("a kit with no images still produces a zip", () => {
   assert.deepEqual(unzip(buildZip(game, makePublicDir([]))).names, ["fact-sheet.txt"]);
+});
+
+test("the text file is built from the fact sheet alone", () => {
+  const text = pressText({
+    ...game,
+    pressKit: {
+      factSheet: {
+        developer: "Team STEP",
+        hook: "The hook.",
+        description: "The story.\n",
+        features: ["Radio"],
+        trailer: { downloadUrl: "https://example.com/t.mov" },
+        credits: ["Art - A"],
+      },
+    },
+  });
+  assert.match(text, /HOOK\n\nThe hook\./);
+  assert.match(text, /DESCRIPTION\n\nThe story\./);
+  assert.match(text, /FEATURES\n\n- Radio/);
+  assert.match(text, /TRAILER\n\nhttps:\/\/example\.com\/t\.mov/);
+  assert.match(text, /CREDITS\n\n- Art - A/);
+});
+
+test("empty press kit parts are left out of the text file", () => {
+  assert.doesNotMatch(pressText(game), /HOOK|FEATURES|TRAILER|CREDITS|ABOUT THE STUDIO/);
 });

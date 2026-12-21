@@ -12,12 +12,12 @@ sortOrder: 1
 platforms:
   - platform: steam
     tier: full
-    label: Buy it on Steam
+    label: Buy on Steam
     url: https://store.steampowered.com/app/3570680/Meltdown/
     available: true
   - platform: newgrounds
     tier: demo
-    label: Play it on Newgrounds
+    label: Play on Newgrounds
     url: https://www.newgrounds.com/portal/view/1068033
     available: true
   - platform: steam
@@ -41,31 +41,45 @@ pressKit:
     languages: English (interface, audio, subtitles); Russian and Brazilian Portuguese (interface, subtitles)
     website: https://teamstep.io
     storeLink: https://store.steampowered.com/app/3570680/Meltdown/
-  hook: >-
-    A nuclear reactor desk-job simulation where you, as a newly recruited operator,
-    must control the reactor to keep the surrounding city powered up.
-  description: |-
-    You've landed a desk job. Now you're the reactor operator at an aging, decrepit nuclear power plant, and the boss and all of the city's residents are counting on you to keep the lights on and keep it from exploding.
+    hook: >-
+      A nuclear reactor desk-job simulation where you, as a newly recruited operator,
+      must control the reactor to keep the surrounding city powered up.
+    description: |-
+      You've landed a desk job. Now you're the reactor operator at an aging, decrepit nuclear power plant, and the boss and all of the city's residents are counting on you to keep the lights on and keep it from exploding.
 
-    Connect wires to pass enough electricity out. As power is generated, heat builds up in the old, failing reactor, so manage the water tank's flow to cool it without causing a freeze, and tinker with the radiator's steam ventilation to slow the heat overload. Every problem you ignore will cause two more.
+      Connect wires to pass enough electricity out. As power is generated, heat builds up in the old, failing reactor, so manage the water tank's flow to cool it without causing a freeze, and tinker with the radiator's steam ventilation to slow the heat overload. Every problem you ignore will cause two more.
 
-    Storms, sabotage, and other story events push you and your reactor to its limits, all while your boss tells you what to do. Meltdown was made for the 2025 Big Mode Game Jam with the theme of "power."
-  features:
-    - Resource management through "minigames"
-    - Overwhelming, screen-based UI
-    - Global leaderboard
-    - An easy-to-read manual that explains everything about the game
-    - Dedicated story-based “training” tutorial
-    - 31 unique story days
-    - Endless mode
-    - A kind and caring boss who checks up on you through the telephone
-    - A neat radio
-  trailer:
-    note: "[Placeholder: download link for the lossless trailer]"
-  credits:
-    - "Project Lead and Designer - Michael Tuzzolino"
-    - "Manager - Hoon Kim"
-    - "Developer - Thilina Madhusanka"
-    - "Lead Artist - Jennifer Ambriz"
-    - "Visual Assets and Art - Jean Oliveira"
-    - "Audio Designer - Mark Fowler"
+      Storms, sabotage, and other story events push you and your reactor to its limits, all while your boss tells you what to do. Meltdown was made for the 2025 Big Mode Game Jam with the theme of "power."
+    features:
+      - Resource management through "minigames"
+      - Overwhelming, screen-based UI
+      - Global leaderboard
+      - An easy-to-read manual that explains everything about the game
+      - Dedicated story-based “training” tutorial
+      - 31 unique story days
+      - Endless mode
+      - A kind and caring boss who checks up on you through the telephone
+      - A neat radio
+    credits:
+      - "Project Lead and Designer - Michael Tuzzolino"
+      - "Manager - Hoon Kim"
+      - "Developer - Thilina Madhusanka"
+      - "Lead Artist - Jennifer Ambriz"
+      - "Visual Assets and Art - Jean Oliveira"
+      - "Audio Designer - Mark Fowler"
+
+sections:
+  - type: embed
+    title: Meltdown on Steam
+    url: https://store.steampowered.com/widget/3570680/
+    width: 646
+    height: 190
+  - type: embed
+    title: Meltdown on SteamDB
+    url: https://steamdb.info/embed/?appid=3570680
+    height: 389
+    theme: dark
+  - type: html
+    title: Steam stats
+    code: >-
+      <a href="https://gaugedb.com/app/3570680/meltdown#gaugedb-badge"><img src="https://gaugedb.com/api/badges/3570680/follower-milestone.svg?theme=dark&amp;kit=1" alt="Meltdown – Steam stats on GaugeDB" width="240" height="64"></a>

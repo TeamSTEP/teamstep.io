@@ -1,0 +1,11 @@
+---
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"list">;
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map((item) => <li>{item}</li>)}
+</ul>

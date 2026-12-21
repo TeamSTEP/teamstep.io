@@ -1,0 +1,30 @@
+---
+import { Cta } from "@teamstep/design-system";
+import type { CollectionEntry } from "astro:content";
+import { platformIcon } from "../../lib/games";
+import { site } from "../../site.config";
+
+interface Props {
+  game: CollectionEntry<"games">["data"];
+}
+
+const { game } = Astro.props;
+const stores = game.platforms.filter((p) => p.available);
+---
+
+<header>
+  <a class="game__back" href="/">← {site.name}</a>
+  <h1>{game.title}</h1>
+  <p class="game__subtitle">{game.subtitle}</p>
+  <img class="game__poster" src={game.media.poster} alt={`${game.title} key art`} />
+  <p>{game.description}</p>
+  <div class="game__actions">
+    {
+      stores.map((p, index) => (
+        <Cta variant={index === 0 ? "primary" : "ghost"} href={p.url} icon={platformIcon(p.platform)}>
+          {p.label}
+        </Cta>
+      ))
+    }
+  </div>
+</header>
