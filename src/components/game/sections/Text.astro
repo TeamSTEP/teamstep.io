@@ -1,0 +1,10 @@
+---
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"text">;
+
+const { lead, body } = Astro.props;
+---
+
+{lead && <p class="game__hook">{lead}</p>}
+{body && <p class="game__body">{body}</p>}

@@ -1,0 +1,20 @@
+---
+import { studioLogo } from "../../lib/press";
+import { site, socialLinks } from "../../site.config";
+---
+
+<section>
+  <h2>Studio and press contact</h2>
+  <img class="game__studio-logo" src={studioLogo} alt={`${site.name} logo`} />
+  {site.press.bio && <p>{site.press.bio}</p>}
+  <p>Press contact: <a href={site.contactHref}>{site.contactEmail}</a></p>
+  <ul class="game__links">
+    {
+      socialLinks.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

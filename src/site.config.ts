@@ -3,10 +3,13 @@
 export const site = {
   name: "Team STEP",
   url: "https://teamstep.io",
-  title: "Team STEP | The Indie Game Studio Working on Meltdown",
+  title: "Team STEP | Home of creators, visionaries, and those who just want to have some fun",
   description:
-    "Independent game studio behind Meltdown, a nuclear-reactor management sim. Current available on Steam.",
-  tagline: "One step at a time.",
+    "We are a fully self-funded independent game studio and a home for passionate creators from all over the world! We aim to add net happiness to this world through digital entertainment, and having fun while making it.",
+  tagline: "Making life enjoyable, one STEP at a time.",
+  press: {
+    bio: "",
+  },
   contactEmail: "hello@teamstep.io",
   contactHref: "mailto:hello@teamstep.io",
 
@@ -65,6 +68,15 @@ export const site = {
     itch: {
       href: "https://teamstep.itch.io",
     },
+    tiktok: {
+      href: "https://www.tiktok.com/@teamstepgames"
+    },
+    reddit: {
+      href: "https://www.reddit.com/user/teamstep"
+    },
+    newgrounds: {
+      href: "https://teamstep.newgrounds.com"
+    }
   },
 } as const;
 

@@ -1,0 +1,15 @@
+---
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"embed">;
+
+const { title, url, height, width, theme } = Astro.props;
+---
+
+<iframe
+  class:list={["game__embed", { "game__embed--dark": theme === "dark" }]}
+  src={url}
+  title={title}
+  height={height}
+  style={width ? `max-width: ${width}px` : undefined}
+  loading="lazy"></iframe>

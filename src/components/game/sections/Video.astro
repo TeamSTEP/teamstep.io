@@ -1,0 +1,16 @@
+---
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"video">;
+
+const { title, url, downloadUrl } = Astro.props;
+---
+
+{url && <iframe class="game__video" src={url} title={title} loading="lazy" allowfullscreen />}
+{
+  downloadUrl && (
+    <p>
+      <a href={downloadUrl}>Download the video</a>
+    </p>
+  )
+}
