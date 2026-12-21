@@ -2,13 +2,13 @@
 
 > Independent game studio. One step at a time.
 
-Team STEP is an independent game studio building the home for the indie game world. Current project: **Meltdown** (nuclear reactor management sim). Earlier: **Witch One: Crucible** (action roguelite).
+Team STEP is a fully self-funded independent game studio and a home for passionate creators from all over the world! We aim to add net happiness to this world through digital entertainment, and having fun while making it.
 
 ## Games
 
-- [Meltdown](https://teamstep.io/games/meltdown/): Manage an overworked reactor, keep the city powered, try not to cause a meltdown. Steam wishlist + demo, itch.io demo.
+- [Meltdown](https://teamstep.io/games/meltdown/): Manage an overworked reactor, keep the city powered, try not to cause a meltdown.
 - [Witch One: Crucible](https://teamstep.io/games/witch-one-crucible/): A magic assassin adventure to save the kingdom. On itch.io.
-- [Witch One](https://teamstep.io/games/witch-one/): 2D online hide-and-seek battle-royale (the original multiplayer version). Play the alpha at play.witchone.io.
+- [Witch One Legacy](https://teamstep.io/games/witch-one/): 2D online hide-and-seek battle-royale (the original multiplayer version).
 
 ## Studio
 
@@ -18,3 +18,4 @@ Team STEP is an independent game studio building the home for the indie game wor
 - YouTube: https://www.youtube.com/@teamstep
 - Discord: https://discord.gg/JPUaPmQvSZ
 - itch.io: https://teamstep.itch.io
+- Reddit: https://www.reddit.com/user/teamstep
