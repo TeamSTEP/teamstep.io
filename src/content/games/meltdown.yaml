@@ -4,27 +4,21 @@ slug: meltdown
 subtitle: Nuclear Reactor Simulator
 description: >
   Manage an overworked reactor. Keep the city powered.
-  Try not to cause a meltdown. The full Steam release is coming.
-phase: shipping
+  Try not to cause a meltdown! Get it on Steam today.
+phase: released
 featured: true
 sortOrder: 1
 
 platforms:
   - platform: steam
     tier: full
-    label: Wishlist on Steam
+    label: Buy it on Steam
     url: https://store.steampowered.com/app/3570680/Meltdown/
-    available: true
-
-  - platform: itch
-    tier: demo
-    label: Play on Itch.io
-    url: https://teamstep.itch.io/meltdown
     available: true
 
   - platform: steam
     tier: demo
-    label: Get the Demo
+    label: Try the Demo
     url: https://store.steampowered.com/app/4561950/Meltdown_Demo/
     available: true
 

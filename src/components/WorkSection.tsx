@@ -44,7 +44,7 @@ export const WorkSection = ({ portfolio, contactHref }: WorkSectionProps) => {
   return (
     <section id="services" data-section="work" className="work">
       <div className="work__inner">
-        <h2 className="work__heading">What we build</h2>
+        <h2 className="work__heading">What we (plan to) offer</h2>
         <div className="work__grid">
           {SERVICES.map((service) => (
             <ServiceCard
@@ -61,7 +61,7 @@ export const WorkSection = ({ portfolio, contactHref }: WorkSectionProps) => {
           <div className="work__portfolio">
             <h3 className="work__portfolio-heading">Selected work</h3>
             <p className="work__portfolio-lede">
-              Client and commission projects — separate from the Quest Log.
+              We also work on gamification solutions for corporations, and outsourcing work for other studios from concept to release.
             </p>
             <div className="work__portfolio-grid">
               {portfolio.map((card) => (
