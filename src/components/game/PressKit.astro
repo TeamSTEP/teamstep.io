@@ -1,0 +1,73 @@
+---
+import { Cta } from "@teamstep/design-system";
+import { factRows, listAssets, type PressGame } from "../../lib/press";
+import Facts from "./Facts.astro";
+import Gallery from "./Gallery.astro";
+import List from "./sections/List.astro";
+import Text from "./sections/Text.astro";
+import Video from "./sections/Video.astro";
+
+interface Props {
+  game: PressGame;
+}
+
+const { game } = Astro.props;
+const { hook, description, features = [], trailer, credits = [] } = game.pressKit.factSheet;
+const assets = listAssets(game.slug);
+const galleries = [
+  { heading: "Screenshots", items: assets.screenshots },
+  { heading: "Key art", items: assets["key-art"] },
+  { heading: "Logos", items: assets.logos },
+].filter(({ items }) => items.length > 0);
+---
+
+<section id="press-kit">
+  <h2>Press kit</h2>
+  <Cta variant="secondary" href={`/games/${game.slug}/press-kit.zip`}>
+    Download press kit (.zip)
+  </Cta>
+
+  <h3>Fact sheet</h3>
+  <Facts rows={factRows(game)} />
+
+  {
+    (hook || description) && (
+      <>
+        <h3>About</h3>
+        <Text type="text" title="About" lead={hook} body={description} />
+      </>
+    )
+  }
+  {
+    features.length > 0 && (
+      <>
+        <h3>Features</h3>
+        <List type="list" title="Features" items={features} />
+      </>
+    )
+  }
+  {
+    (trailer?.embedUrl || trailer?.downloadUrl) && (
+      <>
+        <h3>Trailer</h3>
+        <Video type="video" title={`${game.title} trailer`} url={trailer.embedUrl} downloadUrl={trailer.downloadUrl} />
+      </>
+    )
+  }
+  {
+    galleries.map(({ heading, items }) => (
+      <>
+        <h3>{heading}</h3>
+        <Gallery game={game.title} assets={items} />
+      </>
+    ))
+  }
+  {
+    credits.length > 0 && (
+      <>
+        <h3>Credits</h3>
+        <List type="list" title="Credits" items={credits} />
+      </>
+    )
+  }
+</section>

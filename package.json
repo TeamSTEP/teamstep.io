@@ -11,6 +11,7 @@
     "dev:all": "node scripts/dev-with-ds.mjs",
     "build": "node scripts/generate-og.mjs && astro build",
     "preview": "astro preview",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
     "astro": "astro",
     "ds:use-local": "node scripts/ds-mode.mjs local",
     "ds:use-published": "node scripts/ds-mode.mjs published",

@@ -1,0 +1,39 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Footer } from "@teamstep/design-system";
+import GameHeader from "../../../components/game/GameHeader.astro";
+import GameSections from "../../../components/game/GameSections.astro";
+import PressKit from "../../../components/game/PressKit.astro";
+import StudioContact from "../../../components/game/StudioContact.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { gameMeta } from "../../../lib/game-meta";
+import { listAssets } from "../../../lib/press";
+import { site, socialLinks } from "../../../site.config";
+import "../../../styles/game.css";
+
+export const getStaticPaths = async () => {
+  const games = await getCollection("games");
+  return games.map(({ data }) => ({ params: { slug: data.slug }, props: { game: data } }));
+};
+
+interface Props {
+  game: CollectionEntry<"games">["data"];
+}
+
+const { game } = Astro.props;
+const { jsonLd, ...meta } = gameMeta(
+  game,
+  listAssets(game.slug).screenshots.map((asset) => asset.url),
+);
+---
+
+<BaseLayout {...meta} pageData={jsonLd}>
+  <main class="game">
+    <GameHeader game={game} />
+    <GameSections game={game} />
+    {game.pressKit && <PressKit game={{ ...game, pressKit: game.pressKit }} />}
+    <StudioContact />
+  </main>
+
+  <Footer studioName={site.name} tagline={site.tagline} socials={[...socialLinks]} />
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  links: Record<string, string>;
+}
+
+const { links } = Astro.props;
+---
+
+<div data-game-links={JSON.stringify(links)}>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-game-links]").forEach((container) => {
+    const links: Record<string, string> = JSON.parse(container.dataset.gameLinks ?? "{}");
+
+    container.querySelectorAll(".ds-game-card-archive__title").forEach((title) => {
+      const href = links[title.textContent ?? ""];
+      if (!href) return;
+
+      const link = document.createElement("a");
+      link.className = "game-card-link";
+      link.href = href;
+      link.append(...title.childNodes);
+      title.append(link);
+    });
+  });
+</script>
+
+<style is:global>
+  .ds-game-card-archive__layout {
+    position: relative;
+  }
+
+  .game-card-link {
+    text-decoration: none;
+  }
+
+  .game-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .ds-game-card-archive__layout:has(.game-card-link:hover) {
+    outline: 1px solid var(--color-ice);
+  }
+
+  .game-card-link:focus-visible::after {
+    outline: 2px solid var(--color-ice);
+  }
+
+  .ds-game-card-archive__body > a {
+    position: relative;
+    z-index: 1;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Section } from "../../lib/game-sections";
+import Embed from "./sections/Embed.astro";
+import Html from "./sections/Html.astro";
+import Links from "./sections/Links.astro";
+import List from "./sections/List.astro";
+import Text from "./sections/Text.astro";
+import Video from "./sections/Video.astro";
+
+interface Props {
+  game: CollectionEntry<"games">["data"];
+}
+
+const { game } = Astro.props;
+---
+
+{
+  game.sections.map((section) => (
+      <section>
+        <h2>{section.title}</h2>
+        {section.type === "text" && <Text {...section} />}
+        {section.type === "list" && <List {...section} />}
+        {section.type === "video" && <Video {...section} />}
+        {section.type === "links" && <Links {...section} />}
+        {section.type === "embed" && <Embed {...section} />}
+        {section.type === "html" && <Html {...section} />}
+      </section>
+    ))
+}

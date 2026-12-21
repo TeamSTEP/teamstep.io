@@ -1,0 +1,31 @@
+---
+import { BlueskyIcon, DiscordIcon, RedditIcon, SteamIcon, YoutubeIcon } from "@teamstep/design-system";
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"links">;
+
+const { items } = Astro.props;
+const icons = {
+  bluesky: BlueskyIcon,
+  youtube: YoutubeIcon,
+  reddit: RedditIcon,
+  steam: SteamIcon,
+  discord: DiscordIcon,
+};
+---
+
+<ul class="game__links">
+  {
+    items.map(({ platform, label, url }) => {
+      const Icon = platform && icons[platform];
+      return (
+        <li>
+          <a href={url}>
+            {Icon && <Icon />}
+            {label}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

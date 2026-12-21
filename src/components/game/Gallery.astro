@@ -1,0 +1,28 @@
+---
+import type { PressAsset } from "../../lib/press";
+
+interface Props {
+  game: string;
+  assets: PressAsset[];
+}
+
+const { game, assets } = Astro.props;
+---
+
+<ul class="game__gallery">
+  {
+    assets.map(({ file, url }) => (
+      <li>
+        <a href={url} download={file}>
+          <img
+            class:list={{ "game__on-light": file.includes("on-light") }}
+            src={url}
+            alt={`${game}: ${file.replace(/\.\w+$/, "").replaceAll("-", " ")}`}
+            loading="lazy"
+          />
+          <span>{file}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

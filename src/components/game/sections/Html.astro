@@ -1,0 +1,9 @@
+---
+import type { SectionOf } from "../../../lib/game-sections";
+
+type Props = SectionOf<"html">;
+
+const { code } = Astro.props;
+---
+
+<Fragment set:html={code} />
