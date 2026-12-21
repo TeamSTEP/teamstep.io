@@ -10,7 +10,7 @@ import type {
 type Game = CollectionEntry<"games">;
 
 const platformIcon = (platform: Game["data"]["platforms"][number]["platform"]) => {
-  if (platform === "itch" || platform === "browser") return "gamepad" as const;
+  if (platform === "itch" || platform === "browser" || platform === "newgrounds") return "gamepad" as const;
   return "hexagon" as const;
 }
 
@@ -38,6 +38,14 @@ export const toFeaturedStage = (
       icon: platformIcon(p.platform),
     })),
   ];
+
+  if (game.data.pressKit) {
+    ctas.push({
+      variant: "ghost",
+      label: "PRESS KIT",
+      href: `/games/${game.data.slug}/press/`,
+    });
+  }
 
   return {
     title: game.data.title,

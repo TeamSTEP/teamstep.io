@@ -31,6 +31,21 @@ The game also gets a static page at `/games/<slug>/` from `src/pages/games/[slug
 
 Schema lives in `src/content.config.ts`.
 
+### Press kits
+
+Add a `pressKit` block to a game's YAML to publish `/games/<slug>/press/` and `/games/<slug>/press-kit.zip`. Every field is optional (see `meltdown.yaml`); missing facts show as `TBA`.
+
+Images are picked up from folders, so no YAML entry is needed. Name them `<slug>-<type>-<variant>`:
+
+```
+public/games/<slug>/press/
+  screenshots/   6–12 gameplay shots, 1920×1080 or larger, no watermarks or promo text
+  key-art/       <slug>-key-art-titled-landscape, -titled-portrait, -textless-wide
+  logos/         transparent PNG/SVG: <slug>-logo-on-dark, <slug>-logo-on-light
+```
+
+Trailers are lossless and large: host them elsewhere and set `trailer.downloadUrl` (plus `trailer.embedUrl` for an embedded player). The studio bio and contact come from `src/site.config.ts`. Run `pnpm test` to check the press data and ZIP code.
+
 ### Pages
 
 - Landing composition: `src/pages/index.astro` (sections + site knobs from `src/site.config.ts`).

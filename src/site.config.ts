@@ -7,6 +7,9 @@ export const site = {
   description:
     "Independent game studio behind Meltdown, a nuclear-reactor management sim. Current available on Steam.",
   tagline: "One step at a time.",
+  press: {
+    bio: "[Placeholder: short studio bio]",
+  },
   contactEmail: "hello@teamstep.io",
   contactHref: "mailto:hello@teamstep.io",
 

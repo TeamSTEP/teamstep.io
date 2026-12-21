@@ -2,11 +2,40 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 const platformSchema = z.object({
-  platform: z.enum(["steam", "itch", "gog", "epic", "browser"]),
+  platform: z.enum(["steam", "itch", "gog", "epic", "browser", "newgrounds"]),
   tier: z.enum(["demo", "full", "free", "dlc"]),
   label: z.string(),
   url: z.string().url(),
   available: z.boolean(),
+});
+
+const pressKitSchema = z.object({
+  factSheet: z
+    .object({
+      developer: z.string(),
+      publisher: z.string(),
+      genre: z.string(),
+      platforms: z.string(),
+      releaseDate: z.string(),
+      price: z.string(),
+      modes: z.string(),
+      languages: z.string(),
+      website: z.string(),
+      storeLink: z.string().url(),
+    })
+    .partial()
+    .default({}),
+  hook: z.string().optional(),
+  description: z.string().optional(),
+  features: z.array(z.string()).default([]),
+  trailer: z
+    .object({
+      embedUrl: z.string().url().optional(),
+      downloadUrl: z.string().url().optional(),
+      note: z.string().optional(),
+    })
+    .optional(),
+  credits: z.array(z.string()).default([]),
 });
 
 const games = defineCollection({
@@ -26,6 +55,7 @@ const games = defineCollection({
       loop: z.string().optional(),
       trailer: z.string().url().optional(),
     }),
+    pressKit: pressKitSchema.optional(),
   }),
 });
 

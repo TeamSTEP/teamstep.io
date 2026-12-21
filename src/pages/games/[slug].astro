@@ -54,6 +54,7 @@ const jsonLd = {
         {g.platforms.map((p) => (
           <li><a href={p.url}>{p.label}</a></li>
         ))}
+        {g.pressKit && <li><a href={`/games/${g.slug}/press/`}>Press kit</a></li>}
       </ul>
       <p><a href={site.url}>← {site.name}</a></p>
     </main>
